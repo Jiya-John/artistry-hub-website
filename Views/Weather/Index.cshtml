@@ -1,0 +1,30 @@
+﻿
+@{
+}
+@model final_project.Models.Weather
+
+<style>
+    .weather-footer {
+        font-size: 0.85rem; 
+        color: #6c757d;
+        opacity: 0.8; 
+        text-align: right;
+    }
+
+    .weather-footer:hover {
+        opacity: 1;      
+        }
+</style>
+
+@if (Model != null)
+{
+    <p><strong>Location:</strong> @Model.location</p>
+    <p><strong>Temperature:</strong> @Model.temperature</p>
+    <p><strong>Condition:</strong> @Model.description</p>
+    <p><strong>Humidity:</strong> @Model.humidity</p>
+    <p><strong>Wind speed:</strong> @Model.wind_speed</p>
+}
+else
+{
+    <p class="text-muted">Weather data not available</p>
+}

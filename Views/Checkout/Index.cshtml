@@ -1,0 +1,36 @@
+﻿
+@model final_project.Models.purchaseForm
+@{
+    ViewData["Title"] = "Checkout";
+}
+<h2>Purchase Inquiry</h2>
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+else
+{
+    <form method="post">
+        <div class="mb-3">
+            <label>Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label>Phone / Email</label>
+            <input asp-for="Contact" class="form-control" />
+            <span asp-validation-for="Contact" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label>Unique Purchase Code</label>
+            <input asp-for="PurchaseCode" class="form-control" readonly />
+        </div>
+        <div class="mb-3">
+            <label>Purchase Query</label>
+            <textarea asp-for="Query" class="form-control"></textarea>
+            <span asp-validation-for="Query" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+}

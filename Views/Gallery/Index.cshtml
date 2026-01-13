@@ -1,0 +1,45 @@
+﻿@model List<final_project.Models.painting>
+@{
+    ViewData["Title"] = "Artistry Hub Gallery";
+}
+<h2 class="text-center my-4">Artistry Hub</h2>
+
+<div class="row">
+    @foreach (var painting in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card" style="border: 2px solid black; border-radius: 8px; ">
+                <img src="@painting.ImageUrl" class="card-img-top img-fluid" style="height:250px; object-fit:cover;" alt="@painting.Title" style="border: 2px solid grey; border-radius: 10px; padding: 2px ;" />
+                <div class="card-body">
+                    <h5 class="card-title">@painting.Title</h5>
+                    <p><strong>Price:</strong> $@painting.Price</p>
+                    <button class="buttonLike" onclick="toggleLike(this)">♡</button>
+                    <button><a class="buttonCheckout" asp-controller="Checkout" asp-action="Index" asp-route-code="@painting.PurchaseCode" style="text-decoration: none; ">Buy</a></button>
+                    <button class="buttonClick" onclick="toggleDesc(@painting.Id)">Details</button>
+                    <div id="desc-@painting.Id" style="display:none;">
+                        <p>@painting.Description</p>
+                    </div>
+                </div>          
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+        function toggleDesc(id) {
+        var descriprion = document.getElementById('desc-' + id);
+                descriprion.style.display = descriprion.style.display === 'none' ? 'block' : 'none';
+    }
+</script>
+<script>
+    function toggleLike(btn) {
+        if (btn.classList.contains("liked")) {
+            btn.classList.remove("liked");
+            btn.innerHTML = "♡"; // back to empty
+        } 
+        else {
+            btn.classList.add("liked");
+            btn.innerHTML = "❤️"; // filled heart
+        }
+    }
+</script>

@@ -1,0 +1,12 @@
+﻿
+<div class="weather-footer" style="font-size: 0.85rem; color: #6c757d; opacity: 0.8; text-align: right;">
+    @if (Model != null)
+    {
+        <p>@Model.location • @Model.temperature°C • @Model.description</p>
+    }
+    else
+    {
+        <p class="text-muted">Weather data not available</p>
+    }
+</div>
+
